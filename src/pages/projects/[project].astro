@@ -1,10 +1,8 @@
 ---
 import slugify from "slugify-ts";
-import { Image } from "astro:assets";
 import { getCollection, render } from "astro:content";
 
 import Layout from "../../layouts/Layout.astro";
-import catImage from "../../assets/cat1.avif";
 
 const projects = await getCollection("notionContent");
 

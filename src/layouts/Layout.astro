@@ -2,7 +2,6 @@
 import "../styles/global.css";
 
 import slugify from "slugify-ts";
-import { Image } from "astro:assets";
 import { getCollection } from "astro:content";
 
 import DarkMode from "../components/DarkMode.astro";
@@ -95,12 +94,27 @@ const projects = notionContents.map((notionContent) => {
                     x-transition:leave-start="opacity-100 transform translate-x-0"
                     x-transition:leave-end="opacity-0 transform translate-x-10"
                   >
-                    <Image
+                    <img
                       class="max-w-1/2 mx-auto"
                       src={project.cover.file.url}
-                      height={100}
-                      width={100}
-                      alt=""
+                    />
+                  </div>
+                )}
+                {project.cover && project.cover.type === "external" && (
+                  <div
+                    class="hidden md:block absolute -top-16 z-10"
+                    x-show="image"
+                    x-cloak
+                    x-transition:enter="transition duration-300"
+                    x-transition:enter-start="opacity-0 transform -translate-x-10"
+                    x-transition:enter-end="opacity-100 transform translate-x-0"
+                    x-transition:leave="transition duration-300"
+                    x-transition:leave-start="opacity-100 transform translate-x-0"
+                    x-transition:leave-end="opacity-0 transform translate-x-10"
+                  >
+                    <img
+                      class="max-w-1/2 mx-auto"
+                      src={project.cover.external.url}
                     />
                   </div>
                 )}

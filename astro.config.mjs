@@ -11,6 +11,14 @@ export default defineConfig({
         protocol: "https",
         hostname: "**.amazonaws.com",
       },
+      {
+        protocol: "https",
+        hostname: "**.unsplash.com",
+      },
+      {
+        protocol: "https",
+        hostname: "**.notion.com",
+      },
     ],
   },
   vite: {
