@@ -70,7 +70,7 @@ const projects = notionContents
             projects.map((project) => (
               <li x-data="{image: false}">
                 <a
-                  class="grid grid-cols-[minmax(0,1fr)_50px] md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_50px] text-lg md:text-sm relative z-50"
+                  class="grid grid-cols-[minmax(0,1fr)_50px] md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_50px] text-lg md:text-sm relative z-50 mix-blend-difference"
                   href={`/projects/${slugify(project.properties.project)}`}
                   @mouseover="image = true"
                   @mouseout="image = false"
