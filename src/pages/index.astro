@@ -5,7 +5,6 @@ import DesktopLogo from "../components/DesktopLogo.astro";
 import MobileLogoTop from "../components/MobileLogoTop.astro";
 import MobileLogoBottom from "../components/MobileLogoBottom.astro";
 
-import { Image } from "astro:assets";
 import { getCollection } from "astro:content";
 
 const notionContents = await getCollection("notionContent");
@@ -32,7 +31,7 @@ const projects = notionContents.map((notionContent) => notionContent.data);
             <div class="h-full py-32 grid grid-cols-1 content-stretch">
               {[0, 1, 2].map((_) => (
                 <div
-                  class="grid grid-cols-[minmax(0,1fr)_50px] md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_50px] text-lg md:text-sm relative z-20"
+                  class="grid grid-cols-[minmax(0,1fr)_50px] md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_50px] items-center text-lg md:text-sm relative z-20"
                   x-show={`showed === 'project${index}'`}
                   x-transition:enter="transition duration-300"
                   x-transition:enter-start="opacity-0 transform translate-y-4"
@@ -54,7 +53,7 @@ const projects = notionContents.map((notionContent) => notionContent.data);
             </div>
             {project.cover && project.cover.type === "file" && (
               <div
-                class="absolute top-16"
+                class="absolute inset-0 flex items-center"
                 x-show={`showed === 'project${index}'`}
                 x-transition:enter="transition duration-300"
                 x-transition:enter-start="opacity-0 transform -translate-x-10"
@@ -64,11 +63,12 @@ const projects = notionContents.map((notionContent) => notionContent.data);
                 x-transition:leave-end="opacity-0 transform translate-x-10"
               >
                 <img class="max-w-1/2 mx-auto" src={project.cover.file.url} />
+                <span class="hidden dark:block absolute bg-black opacity-30 inset-0" />
               </div>
             )}
             {project.cover && project.cover.type === "external" && (
               <div
-                class="absolute top-16"
+                class="absolute inset-0 flex items-center"
                 x-show={`showed === 'project${index}'`}
                 x-transition:enter="transition duration-300"
                 x-transition:enter-start="opacity-0 transform -translate-x-10"
