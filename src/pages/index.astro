@@ -22,7 +22,7 @@ const projects = notionContents
     class="h-full flex-col items-end hidden md:flex"
     x-data="{showed: 'none'}"
   >
-    <div class="w-full grow relative">
+    <div class="w-full grow relative mt-32">
       {
         projects.map((project, index) => (
           <div
@@ -30,10 +30,10 @@ const projects = notionContents
             x-show={`showed === 'project${index}'`}
             x-cloak
           >
-            <div class="h-full py-32 grid grid-cols-1 content-stretch">
+            <div class="h-full grid grid-cols-1 content-stretch">
               {[0, 1, 2].map((_) => (
                 <div
-                  class="grid grid-cols-[minmax(0,1fr)_50px] md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_50px] items-center text-lg md:text-sm relative z-20 mix-blend-difference"
+                  class="grid grid-cols-[minmax(0,1fr)_50px] md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_50px] text-lg md:text-sm relative z-20 mix-blend-difference"
                   x-show={`showed === 'project${index}'`}
                   x-transition:enter="transition duration-300"
                   x-transition:enter-start="opacity-0 transform translate-y-4"
@@ -49,7 +49,9 @@ const projects = notionContents
                   <span class="hidden md:inline">
                     {project.properties.tags}
                   </span>
-                  <span class="text-right">{project.properties.year}</span>
+                  <span class="text-right tabular-nums">
+                    {project.properties.year}
+                  </span>
                 </div>
               ))}
             </div>

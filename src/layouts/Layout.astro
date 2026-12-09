@@ -62,7 +62,7 @@ const projects = notionContents
       <slot name="before-content" />
       <div class="grow relative">
         <ul
-          class="w-full absolute top-16 md:top-32 right-0 left-0 bg-white dark:bg-black text-white z-9999 pb-10 isolate"
+          class="w-full absolute pt-32 inset-0 bg-white dark:bg-black text-white z-9999 pb-10 isolate"
           x-show="index"
           x-cloak
         >
@@ -82,7 +82,9 @@ const projects = notionContents
                   <span class="hidden md:inline">
                     {project.properties.tags}
                   </span>
-                  <span class="text-right">{project.properties.year}</span>
+                  <span class="text-right tabular-nums">
+                    {project.properties.year}
+                  </span>
                 </a>
                 {project.cover && project.cover.type === "file" && (
                   <div

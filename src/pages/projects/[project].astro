@@ -31,7 +31,7 @@ const { Content } = await render(entry);
     <span class="hidden md:inline">
       {entry.data.properties.tags}
     </span>
-    <span class="text-right">{entry.data.properties.year}</span>
+    <span class="text-right tabular-nums">{entry.data.properties.year}</span>
   </p>
   <div class="notion-content">
     <Content />
@@ -51,7 +51,9 @@ const { Content } = await render(entry);
                 <span class="hidden md:inline">
                   {project.data.properties.tags}
                 </span>
-                <span class="text-right">{project.data.properties.year}</span>
+                <span class="text-right tabular-nums">
+                  {project.data.properties.year}
+                </span>
               </span>
             </li>
           );
@@ -70,7 +72,9 @@ const { Content } = await render(entry);
               <span class="hidden md:inline">
                 {project.data.properties.tags}
               </span>
-              <span class="text-right">{project.data.properties.year}</span>
+              <span class="text-right tabular-nums">
+                {project.data.properties.year}
+              </span>
             </a>
           </li>
         );
