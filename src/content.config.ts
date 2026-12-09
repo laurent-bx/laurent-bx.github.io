@@ -11,6 +11,7 @@ const notionContent = defineCollection({
     auth: import.meta.env.NOTION_TOKEN,
     dataSourceId: import.meta.env.NOTION_DATABASE_ID,
     imageSavePath: 'assets/images/projects',
+    sorts: [{ property: 'order', direction: 'descending'}],
   }),
   schema: notionPageSchema({
     properties: z.object({
@@ -18,6 +19,7 @@ const notionContent = defineCollection({
       client: transformedPropertySchema.rich_text,
       tags: transformedPropertySchema.rich_text,
       year: transformedPropertySchema.rich_text,
+      order: transformedPropertySchema.number,
     }),
   }),
 });

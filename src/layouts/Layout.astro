@@ -8,11 +8,13 @@ import DarkMode from "../components/DarkMode.astro";
 
 const notionContents = await getCollection("notionContent");
 
-const projects = notionContents.map((notionContent) => {
-  return {
-    ...notionContent.data,
-  };
-});
+const projects = notionContents
+  .map((notionContent) => {
+    return {
+      ...notionContent.data,
+    };
+  })
+  .sort((a, b) => (b.properties.order || 0) - (a.properties.order || 0));
 ---
 
 <!doctype html>
