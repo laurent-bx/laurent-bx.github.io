@@ -62,7 +62,7 @@ const projects = notionContents
       <slot name="before-content" />
       <div class="grow relative">
         <ul
-          class="w-full absolute top-16 md:top-32 right-0 left-0 bg-white dark:bg-black z-9999 pb-10"
+          class="w-full absolute top-16 md:top-32 right-0 left-0 bg-white dark:bg-black text-white z-9999 pb-10 isolate"
           x-show="index"
           x-cloak
         >
@@ -104,7 +104,7 @@ const projects = notionContents
                 )}
                 {project.cover && project.cover.type === "external" && (
                   <div
-                    class="hidden md:block absolute -top-16 z-10"
+                    class="hidden md:block absolute inset-0 items-center z-10"
                     x-show="image"
                     x-cloak
                     x-transition:enter="transition duration-300"

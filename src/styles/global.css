@@ -59,7 +59,7 @@ body {
 }
 
 .notion-content > .notion-image:not(:first-child) {
-    @apply md:grid md:grid-cols-3 md:gap-x-5 mt-10 mb-3;
+    @apply md:grid md:grid-cols-3 md:gap-x-5 my-5;
 }
 
 .notion-content > .notion-image:not(:first-child):nth-child(even) * {

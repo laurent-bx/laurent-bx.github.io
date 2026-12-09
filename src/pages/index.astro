@@ -26,7 +26,7 @@ const projects = notionContents
       {
         projects.map((project, index) => (
           <div
-            class="absolute inset-0 z-30"
+            class="absolute inset-0 z-3 bg-white dark:bg-black isolate text-white"
             x-show={`showed === 'project${index}'`}
             x-cloak
           >
@@ -55,7 +55,7 @@ const projects = notionContents
             </div>
             {project.cover && project.cover.type === "file" && (
               <div
-                class="absolute inset-0 flex items-center"
+                class="absolute z-10 inset-0 flex items-center"
                 x-show={`showed === 'project${index}'`}
                 x-transition:enter="transition duration-300"
                 x-transition:enter-start="opacity-0 transform -translate-x-10"
@@ -69,7 +69,7 @@ const projects = notionContents
             )}
             {project.cover && project.cover.type === "external" && (
               <div
-                class="absolute inset-0 flex items-center"
+                class="absolute z-10 inset-0 flex items-center"
                 x-show={`showed === 'project${index}'`}
                 x-transition:enter="transition duration-300"
                 x-transition:enter-start="opacity-0 transform -translate-x-10"
