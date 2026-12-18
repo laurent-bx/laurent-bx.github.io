@@ -51,7 +51,7 @@ body {
 }
 
 .notion-content>.notion-image:first-child .notion-caption {
-    @apply text-xl mt-3;
+    @apply text-base md:text-xl mt-3;
 }
 
 .notion-content .notion-caption {

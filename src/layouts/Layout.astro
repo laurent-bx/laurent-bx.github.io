@@ -30,29 +30,33 @@ const projects = notionContents
     <meta name="generator" content={Astro.generator} />
     <title>Bureau Duplex</title>
   </head>
-  <body>
-    <div
-      class="h-screen flex flex-col p-5"
-      x-data="{index: false, about: false}"
-    >
+  <body
+    x-data="{index: false, about: false}"
+    x-bind:class="(index || about) && 'overflow-hidden'"
+  >
+    <div class="h-screen flex flex-col p-5">
       <header>
-        <ul
-          class="grid grid-cols-[minmax(0,1fr)_50px] md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_50px] uppercase text-sm mb-3"
-        >
+        <ul class="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_50px] uppercase text-sm mb-3">
           <li>
-            <a href="/" class="uppercase">Bureau Duplex</a>
+            <a href="/" class="uppercase">
+              Home
+            </a>
           </li>
           <li>
             <button
               x-on:click="index = !index; about = false"
-              class="uppercase cursor-pointer">Index</button
+              class="uppercase cursor-pointer"
             >
+              Index
+            </button>
           </li>
           <li>
             <button
               x-on:click="about = !about; index = false"
-              class="uppercase cursor-pointer">About</button
+              class="uppercase cursor-pointer"
             >
+              About
+            </button>
           </li>
           <li class="text-right">
             <DarkMode />
@@ -62,87 +66,99 @@ const projects = notionContents
       <slot name="before-content" />
       <div class="grow relative">
         <ul
-          class="w-full absolute pt-16 md:pt-32 inset-0 bg-white dark:bg-black text-white z-9999 pb-10 isolate"
+          class="w-full h-full max-h-screen pt-8 md:pt-32 absolute overflow-scroll md:overflow-auto inset-0 bg-white dark:bg-black text-white z-9999 isolate"
           x-show="index"
           x-cloak
         >
-          {
-            projects.map((project) => (
-              <li x-data="{image: false}">
-                <a
-                  class="grid grid-cols-[minmax(0,1fr)_50px] md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_50px] text-lg md:text-sm relative z-50 mix-blend-difference"
-                  href={`/projects/${slugify(project.properties.project)}`}
-                  @mouseover="image = true"
-                  @mouseout="image = false"
+          {projects.map((project) => (
+            <li
+              x-data="{image: false}"
+              class="first:border-0 border-t border-gray-200"
+            >
+              <a
+                class="grid grid-cols-[minmax(0,1fr)_50px] md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_50px] text-base md:text-sm relative z-50 mix-blend-difference"
+                href={`/projects/${slugify(project.properties.project)}`}
+                @mouseover="image = true"
+                @mouseout="image = false"
+              >
+                <span>{project.properties.client}</span>
+                <span class="hidden md:inline">
+                  {project.properties.project}
+                </span>
+                <span class="hidden md:inline">{project.properties.tags}</span>
+                <span class="text-right tabular-nums">
+                  {project.properties.year}
+                </span>
+              </a>
+              {project.cover && project.cover.type === "file" && (
+                <div
+                  class="hidden md:flex absolute inset-0 items-center z-10"
+                  x-show="image"
+                  x-cloak
+                  x-transition:enter="transition duration-300"
+                  x-transition:enter-start="opacity-0 transform -translate-x-10"
+                  x-transition:enter-end="opacity-100 transform translate-x-0"
+                  x-transition:leave="transition duration-300"
+                  x-transition:leave-start="opacity-100 transform translate-x-0"
+                  x-transition:leave-end="opacity-0 transform translate-x-10"
                 >
-                  <span>{project.properties.client}</span>
-                  <span class="hidden md:inline">
-                    {project.properties.project}
-                  </span>
-                  <span class="hidden md:inline">
-                    {project.properties.tags}
-                  </span>
-                  <span class="text-right tabular-nums">
-                    {project.properties.year}
-                  </span>
-                </a>
-                {project.cover && project.cover.type === "file" && (
-                  <div
-                    class="hidden md:flex absolute inset-0 items-center z-10"
-                    x-show="image"
-                    x-cloak
-                    x-transition:enter="transition duration-300"
-                    x-transition:enter-start="opacity-0 transform -translate-x-10"
-                    x-transition:enter-end="opacity-100 transform translate-x-0"
-                    x-transition:leave="transition duration-300"
-                    x-transition:leave-start="opacity-100 transform translate-x-0"
-                    x-transition:leave-end="opacity-0 transform translate-x-10"
-                  >
-                    <img
-                      class="max-w-1/2 mx-auto"
-                      src={project.cover.file.url}
-                    />
-                  </div>
-                )}
-                {project.cover && project.cover.type === "external" && (
-                  <div
-                    class="hidden md:block absolute inset-0 items-center z-10"
-                    x-show="image"
-                    x-cloak
-                    x-transition:enter="transition duration-300"
-                    x-transition:enter-start="opacity-0 transform -translate-x-10"
-                    x-transition:enter-end="opacity-100 transform translate-x-0"
-                    x-transition:leave="transition duration-300"
-                    x-transition:leave-start="opacity-100 transform translate-x-0"
-                    x-transition:leave-end="opacity-0 transform translate-x-10"
-                  >
-                    <img
-                      class="max-w-1/2 mx-auto"
-                      src={project.cover.external.url}
-                    />
-                  </div>
-                )}
-              </li>
-            ))
-          }
+                  <img class="max-w-1/2 mx-auto" src={project.cover.file.url} />
+                </div>
+              )}
+              {project.cover && project.cover.type === "external" && (
+                <div
+                  class="hidden md:block absolute inset-0 items-center z-10"
+                  x-show="image"
+                  x-cloak
+                  x-transition:enter="transition duration-300"
+                  x-transition:enter-start="opacity-0 transform -translate-x-10"
+                  x-transition:enter-end="opacity-100 transform translate-x-0"
+                  x-transition:leave="transition duration-300"
+                  x-transition:leave-start="opacity-100 transform translate-x-0"
+                  x-transition:leave-end="opacity-0 transform translate-x-10"
+                >
+                  <img
+                    class="max-w-1/2 mx-auto"
+                    src={project.cover.external.url}
+                  />
+                </div>
+              )}
+            </li>
+          ))}
         </ul>
         <div
-          class="w-full absolute top-16 md:top-32 right-0 left-0 bg-white dark:bg-black z-9999 pb-10"
+          class="w-full h-full pt-8 md:pt-32 absolute overflow-scroll md:overflow-auto inset-0 bg-white dark:bg-black z-9999"
           x-show="about"
           x-cloak
         >
-          <p class="text-lg md:text-sm max-w-[640px] mb-4">
-            Fondé en 2013, BUREAUDUPLEX est un studio de création alliant
-            direction artistique, design graphique, deisgn éditorial,
-            illustration et motion design. Cette approche pluridisciplinaire lui
-            permet de concevoir des outils narratifs adaptés à chaque projet,
-            dans les champs culturels et commerciaux.
+          <p class="text-base md:text-sm max-w-[640px] mb-4">
+            Fondé en 2013, Bureau Duplex est un studio de création graphique
+            pluridisciplinaire. Le studio intervient dans différents domaines,
+            parmi lesquels l’identité visuelle, l’édition, la muséographie, la
+            signalétique, le packaging, le motion design et le web design. De la
+            conception à la réalisation, chaque projet est développé avec une
+            approche artisanale, sans recours à l’intelligence artificielle,
+            dans une recherche constante de singularité et avec une attention
+            particulière portée à la précision de chaque détail. Sans
+            revendiquer de signature graphique prédéfinie, Bureau Duplex place
+            son travail au service de ses client·es et des sujets abordés,
+            qu’ils relèvent du domaine culturel ou commercial. Chaque projet est
+            envisagé dans une démarche éthique, où le studio privilégie le
+            propos et s’efface au profit du sujet. Ce site internet présente une
+            sélection de réalisations représentatives des différents domaines de
+            compétences développés. Cette sélection met en avant la diversité
+            des savoir-faire et des champs d’intervention, sans toutefois
+            s’inscrire dans une chronologie temporelle.
           </p>
-          <p class="text-lg md:text-sm">
-            Parc du Loup 1a <br />
-            1018 Lausanne <br />
-            CH – Switzetland <br />
-            info@bureau-duplex.ch <br />
+          <p class="text-base md:text-sm">
+            Parc du Loup 1a
+            <br />
+            1018 Lausanne
+            <br />
+            CH – Switzerland
+            <br />
+            laurent@bureau-duplex.ch
+            <br />
             +41 78 665 01 50
           </p>
         </div>
