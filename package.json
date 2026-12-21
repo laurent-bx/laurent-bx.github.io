@@ -19,6 +19,6 @@
     "tailwindcss": "^4.1.17"
   },
   "devDependencies": {
-    "@astro-notion/loader": "^1.1.2"
+    "@astro-notion/loader": "^2.0.0-beta.3"
   }
 }

@@ -6,12 +6,15 @@ import MobileLogoTop from "../components/MobileLogoTop.astro";
 import MobileLogoBottom from "../components/MobileLogoBottom.astro";
 
 import { getCollection } from "astro:content";
+import { Image } from "astro:assets";
 
 const notionContents = await getCollection("notionContent");
 
 const projects = notionContents
-  .map((notionContent) => notionContent.data)
-  .sort((a, b) => (a.properties.order || 0) - (b.properties.order || 0));
+  .sort(
+    (a, b) => (a.data.properties.order || 0) - (b.data.properties.order || 0),
+  )
+  .map((notionContent) => notionContent.data);
 ---
 
 <Layout>
@@ -23,86 +26,68 @@ const projects = notionContents
     x-data="{showed: 'none'}"
   >
     <div class="w-full grow relative mt-16 md:mt-32">
-      {
-        projects.map((project, index) => (
-          <div
-            class="absolute inset-0 z-3 bg-white dark:bg-black isolate text-white"
-            x-show={`showed === 'project${index}'`}
-            x-cloak
-          >
-            <div class="h-full grid grid-cols-1 content-stretch">
-              {[0, 1, 2].map((_) => (
-                <div
-                  class="grid grid-cols-[minmax(0,1fr)_50px] md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_50px] text-lg md:text-sm relative z-20 mix-blend-difference"
-                  x-show={`showed === 'project${index}'`}
-                  x-transition:enter="transition duration-300"
-                  x-transition:enter-start="opacity-0 transform translate-y-4"
-                  x-transition:enter-end="opacity-100 transform translate-y-0"
-                  x-transition:leave="transition duration-300"
-                  x-transition:leave-start="opacity-100 transform translate-y-0"
-                  x-transition:leave-end="opacity-0 transform -translate-y-4"
-                >
-                  <span>{project.properties.client}</span>
-                  <span class="hidden md:inline">
-                    {project.properties.project}
-                  </span>
-                  <span class="hidden md:inline">
-                    {project.properties.tags}
-                  </span>
-                  <span class="text-right tabular-nums">
-                    {project.properties.year}
-                  </span>
-                </div>
-              ))}
-            </div>
-            {project.cover && project.cover.type === "file" && (
+      {projects.map((project, index) => (
+        <div
+          class="absolute inset-0 z-3 bg-white dark:bg-black isolate text-white"
+          x-show={`showed === 'project${index}'`}
+          x-cloak
+        >
+          <div class="h-full grid grid-cols-1 content-stretch">
+            {[0, 1, 2].map((_) => (
               <div
-                class="absolute z-10 inset-0 flex items-center"
+                class="grid grid-cols-[minmax(0,1fr)_50px] md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_50px] text-lg md:text-sm relative z-20 mix-blend-difference"
                 x-show={`showed === 'project${index}'`}
                 x-transition:enter="transition duration-300"
-                x-transition:enter-start="opacity-0 transform -translate-x-10"
-                x-transition:enter-end="opacity-100 transform translate-x-0"
+                x-transition:enter-start="opacity-0 transform translate-y-4"
+                x-transition:enter-end="opacity-100 transform translate-y-0"
                 x-transition:leave="transition duration-300"
-                x-transition:leave-start="opacity-100 transform translate-x-0"
-                x-transition:leave-end="opacity-0 transform translate-x-10"
+                x-transition:leave-start="opacity-100 transform translate-y-0"
+                x-transition:leave-end="opacity-0 transform -translate-y-4"
               >
-                <img class="max-w-1/2 mx-auto" src={project.cover.file.url} />
+                <span>{project.properties.client}</span>
+                <span class="hidden md:inline">
+                  {project.properties.project}
+                </span>
+                <span class="hidden md:inline">{project.properties.tags}</span>
+                <span class="text-right tabular-nums">
+                  {project.properties.year}
+                </span>
               </div>
-            )}
-            {project.cover && project.cover.type === "external" && (
-              <div
-                class="absolute z-10 inset-0 flex items-center"
-                x-show={`showed === 'project${index}'`}
-                x-transition:enter="transition duration-300"
-                x-transition:enter-start="opacity-0 transform -translate-x-10"
-                x-transition:enter-end="opacity-100 transform translate-x-0"
-                x-transition:leave="transition duration-300"
-                x-transition:leave-start="opacity-100 transform translate-x-0"
-                x-transition:leave-end="opacity-0 transform translate-x-10"
-              >
-                <img
-                  class="max-w-1/2 mx-auto"
-                  src={project.cover.external.url}
-                />
-              </div>
-            )}
+            ))}
           </div>
-        ))
-      }
+          {project.cover && (
+            <div
+              class="absolute z-10 inset-0 flex items-center"
+              x-show={`showed === 'project${index}'`}
+              x-transition:enter="transition duration-300"
+              x-transition:enter-start="opacity-0 transform -translate-x-10"
+              x-transition:enter-end="opacity-100 transform translate-x-0"
+              x-transition:leave="transition duration-300"
+              x-transition:leave-start="opacity-100 transform translate-x-0"
+              x-transition:leave-end="opacity-0 transform translate-x-10"
+            >
+              <Image
+                inferSize
+                class="max-w-1/2 mx-auto"
+                src={project.cover.file.url}
+                alt=""
+              />
+            </div>
+          )}
+        </div>
+      ))}
     </div>
     <div class="flex relative w-full">
       <DesktopLogo />
       <div class="flex h-full absolute bottom-0 left-0 right-0">
-        {
-          projects.map((project, index) => (
-            <a
-              class="grow h-full"
-              x-on:mouseenter={`about = false; index = false; showed = 'project${index}';`}
-              x-on:mouseleave={`showed = 'none'`}
-              href={`/projects/${slugify(project.properties.project)}`}
-            />
-          ))
-        }
+        {projects.map((project, index) => (
+          <a
+            class="grow h-full"
+            x-on:mouseenter={`about = false; index = false; showed = 'project${index}';`}
+            x-on:mouseleave={`showed = 'none'`}
+            href={`/projects/${slugify(project.properties.project)}`}
+          />
+        ))}
       </div>
     </div>
   </div>
