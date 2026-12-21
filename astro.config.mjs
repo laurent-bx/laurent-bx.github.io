@@ -5,6 +5,7 @@ import alpinejs from '@astrojs/alpinejs';
 
 // https://astro.build/config
 export default defineConfig({
+  site: "https://laurent-bx.github.io",
   image: {
     remotePatterns: [
       {
