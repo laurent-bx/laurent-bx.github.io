@@ -66,17 +66,17 @@ const projects = notionContents
       <slot name="before-content" />
       <div class="grow relative">
         <ul
-          class="w-full h-full max-h-screen pt-8 md:pt-32 absolute overflow-scroll md:overflow-auto inset-0 bg-white dark:bg-black text-white z-9999 isolate"
+          class="w-full max-h-screen md:pt-24 md:h-full absolute overflow-scroll md:overflow-auto inset-x-0 inset-y-8 bg-white dark:bg-black text-white z-50 isolate"
           x-show="index"
           x-cloak
         >
           {projects.map((project) => (
             <li
               x-data="{image: false}"
-              class="first:border-0 border-t border-gray-200"
+              class="first:border-0 border-t border-gray-200 dark:border-gray-800 md:border-0 py-0.5 first:pt-0"
             >
               <a
-                class="grid grid-cols-[minmax(0,1fr)_50px] md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_50px] text-base md:text-sm relative z-50 mix-blend-difference"
+                class="grid grid-cols-[minmax(0,1fr)_50px] md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_50px] text-base md:text-sm relative z-9999 mix-blend-difference"
                 href={`/projects/${slugify(project.properties.project)}`}
                 @mouseover="image = true"
                 @mouseout="image = false"
@@ -127,40 +127,43 @@ const projects = notionContents
           ))}
         </ul>
         <div
-          class="w-full h-full pt-8 md:pt-32 absolute overflow-scroll md:overflow-auto inset-0 bg-white dark:bg-black z-9999"
+          class="menu w-full max-h-screen md:pt-24 md:h-full absolute overflow-scroll md:overflow-auto inset-x-0 inset-y-8 bg-white dark:bg-black z-9999"
           x-show="about"
           x-cloak
         >
-          <p class="text-base md:text-sm max-w-[640px] mb-4">
-            Fondé en 2013, Bureau Duplex est un studio de création graphique
-            pluridisciplinaire. Le studio intervient dans différents domaines,
-            parmi lesquels l’identité visuelle, l’édition, la muséographie, la
-            signalétique, le packaging, le motion design et le web design. De la
-            conception à la réalisation, chaque projet est développé avec une
-            approche artisanale, sans recours à l’intelligence artificielle,
-            dans une recherche constante de singularité et avec une attention
-            particulière portée à la précision de chaque détail. Sans
-            revendiquer de signature graphique prédéfinie, Bureau Duplex place
-            son travail au service de ses client·es et des sujets abordés,
-            qu’ils relèvent du domaine culturel ou commercial. Chaque projet est
-            envisagé dans une démarche éthique, où le studio privilégie le
-            propos et s’efface au profit du sujet. Ce site internet présente une
-            sélection de réalisations représentatives des différents domaines de
-            compétences développés. Cette sélection met en avant la diversité
-            des savoir-faire et des champs d’intervention, sans toutefois
-            s’inscrire dans une chronologie temporelle.
-          </p>
-          <p class="text-base md:text-sm">
-            Parc du Loup 1a
-            <br />
-            1018 Lausanne
-            <br />
-            CH – Switzerland
-            <br />
-            laurent@bureau-duplex.ch
-            <br />
-            +41 78 665 01 50
-          </p>
+          <div class="overflow-scroll md:overflow-auto max-h-full">
+            <p class="text-base md:text-sm max-w-[640px] mb-4">
+              Fondé en 2013, Bureau Duplex est un studio de création graphique
+              pluridisciplinaire. Le studio intervient dans différents domaines,
+              parmi lesquels l’identité visuelle, l’édition, la muséographie, la
+              signalétique, le packaging, le motion design et le web design. De
+              la conception à la réalisation, chaque projet est développé avec
+              une approche artisanale, sans recours à l’intelligence
+              artificielle, dans une recherche constante de singularité et avec
+              une attention particulière portée à la précision de chaque détail.
+              Sans revendiquer de signature graphique prédéfinie, Bureau Duplex
+              place son travail au service de ses client·es et des sujets
+              abordés, qu’ils relèvent du domaine culturel ou commercial. Chaque
+              projet est envisagé dans une démarche éthique, où le studio
+              privilégie le propos et s’efface au profit du sujet. Ce site
+              internet présente une sélection de réalisations représentatives
+              des différents domaines de compétences développés. Cette sélection
+              met en avant la diversité des savoir-faire et des champs
+              d’intervention, sans toutefois s’inscrire dans une chronologie
+              temporelle.
+            </p>
+            <p class="text-base md:text-sm">
+              Parc du Loup 1a
+              <br />
+              1018 Lausanne
+              <br />
+              CH – Switzerland
+              <br />
+              laurent@bureau-duplex.ch
+              <br />
+              +41 78 665 01 50
+            </p>
+          </div>
         </div>
         <slot />
       </div>
