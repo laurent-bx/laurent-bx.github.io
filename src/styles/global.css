@@ -78,9 +78,8 @@ body {
     @apply md:col-span-2 md:col-start-0;
 }
 
-
 .notion-content > .notion-column_list {
-    @apply md:col-span-3 md:grid md:grid-cols-3 md:gap-x-5;
+    @apply md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_50px] md:gap-x-5 my-5;
 }
 
 .notion-content > .notion-column_list .notion-image {
