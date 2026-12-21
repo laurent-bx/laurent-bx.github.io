@@ -19,7 +19,7 @@ env:
 permissions:
   contents: read
   pages: write-only
-  id-token: write-only
+  id-token: write
 
 jobs:
   build:
