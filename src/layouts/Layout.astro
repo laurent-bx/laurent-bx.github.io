@@ -66,17 +66,14 @@ const projects = notionContents
       <slot name="before-content" />
       <div class="grow relative">
         <ul
-          class="w-full max-h-screen md:pt-24 md:h-full absolute overflow-scroll md:overflow-auto inset-x-0 inset-y-8 bg-white dark:bg-black text-white z-50 isolate"
+          class="w-full max-h-screen md:pt-24 md:h-full absolute overflow-scroll md:overflow-auto inset-x-0 inset-y-8 bg-white dark:bg-black z-50 isolate"
           x-show="index"
           x-cloak
         >
           {projects.map((project) => (
-            <li
-              x-data="{image: false}"
-              class="first:border-0 border-t border-gray-200 dark:border-gray-800 md:border-0 py-0.5 first:pt-0"
-            >
+            <li x-data="{image: false}" class="py-0.5 first:pt-0">
               <a
-                class="grid grid-cols-[minmax(0,1fr)_50px] md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_50px] text-base md:text-sm relative z-9999 mix-blend-difference"
+                class="grid grid-cols-[minmax(0,1fr)_50px] md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_50px] text-base md:text-sm relative z-50 mix-blend-difference text-white hover:text-gray-400"
                 href={`/projects/${slugify(project.properties.project)}`}
                 @mouseover="image = true"
                 @mouseout="image = false"
@@ -131,8 +128,8 @@ const projects = notionContents
           x-show="about"
           x-cloak
         >
-          <div class="overflow-scroll md:overflow-auto max-h-full">
-            <p class="text-base md:text-sm max-w-[640px] mb-4">
+          <div class="overflow-scroll md:overflow-auto max-h-full grid grid-cols-[minmax(0,1fr)_50px] md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_50px]">
+            <p class="text-base md:text-sm max-w-160 mb-4 col-span-2">
               Fondé en 2013, Bureau Duplex est un studio de création graphique
               pluridisciplinaire. Le studio intervient dans différents domaines,
               parmi lesquels l’identité visuelle, l’édition, la muséographie, la
@@ -152,7 +149,7 @@ const projects = notionContents
               d’intervention, sans toutefois s’inscrire dans une chronologie
               temporelle.
             </p>
-            <p class="text-base md:text-sm">
+            <p class="text-base md:text-sm col-span-2">
               Parc du Loup 1a
               <br />
               1018 Lausanne
@@ -162,6 +159,10 @@ const projects = notionContents
               laurent@bureau-duplex.ch
               <br />
               +41 78 665 01 50
+              <br />
+              <br />
+              Réalisation du site <br />
+              Franck Da Silva
             </p>
           </div>
         </div>

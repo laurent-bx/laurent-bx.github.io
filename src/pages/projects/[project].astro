@@ -22,7 +22,7 @@ const { Content } = await render(entry);
 
 <Layout>
   <div class="mt-8 md:mt-32">
-    <p class="grid grid-cols-[minmax(0,1fr)_50px] md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_50px] text-lg md:text-sm relative z-50">
+    <p class="grid grid-cols-[minmax(0,1fr)_50px] md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_50px] text-base md:text-sm relative z-50">
       <span>{entry.data.properties.client}</span>
       <span class="hidden md:inline">{entry.data.properties.project}</span>
       <span class="hidden md:inline">{entry.data.properties.tags}</span>
@@ -36,8 +36,8 @@ const { Content } = await render(entry);
       {projects.map((project) => {
         if (project.id === entry.id) {
           return (
-            <li>
-              <span class="grid grid-cols-[minmax(0,1fr)_50px] md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_50px] text-lg md:text-sm relative z-50 text-gray-400">
+            <li class="py-0.5 first:pt-0">
+              <span class="grid grid-cols-[minmax(0,1fr)_50px] md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_50px] text-base md:text-sm relative z-50 text-gray-400">
                 <span>{project.data.properties.client}</span>
                 <span class="hidden md:inline">
                   {project.data.properties.project}
@@ -54,9 +54,9 @@ const { Content } = await render(entry);
         }
 
         return (
-          <li>
+          <li class="py-0.5 first:pt-0">
             <a
-              class="grid grid-cols-[minmax(0,1fr)_50px] md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_50px] text-lg md:text-sm relative z-50"
+              class="grid grid-cols-[minmax(0,1fr)_50px] md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_50px] text-base md:text-sm relative z-50"
               href={`/projects/${slugify(project.data.properties.project)}`}
             >
               <span>{project.data.properties.client}</span>
