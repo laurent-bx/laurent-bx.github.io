@@ -1,15 +1,16 @@
 import { z } from "astro/zod";
 import { defineCollection } from "astro:content";
-import { notionLoader } from '@luanroger/notion-astro-loader';
+import { notionLoader } from '@astro-notion/loader';
 import {
   notionPageSchema,
   transformedPropertySchema,
-} from "notion-astro-loader/schemas";
+  propertySchema,
+} from "@astro-notion/loader/schemas";
 
 const notionContent = defineCollection({
   loader: notionLoader({
     auth: import.meta.env.NOTION_TOKEN,
-    dataSourceId: import.meta.env.NOTION_DATABASE_ID,
+    database_id: import.meta.env.NOTION_DATABASE_ID,
     imageSavePath: 'assets/images/projects',
     sorts: [{ property: 'order', direction: 'descending'}],
   }),
