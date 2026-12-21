@@ -20,7 +20,9 @@ const entry = Astro.props;
 const { Content } = await render(entry);
 ---
 
-<Layout>
+<Layout
+  title={`Bureau Duplex - ${entry.data.properties.client} - ${entry.data.properties.project}`}
+>
   <div class="mt-8 md:mt-32">
     <p class="grid grid-cols-[minmax(0,1fr)_50px] md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_50px] text-base md:text-sm relative">
       <span>{entry.data.properties.client}</span>
